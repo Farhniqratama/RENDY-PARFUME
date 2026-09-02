@@ -21,6 +21,7 @@
       <ul>
         <li><a href="{{ URL::to('/') }}"><span class="menu-text">Home</span></a></li>
         <li><a href="{{ URL::to('list-produk') }}"><span class="menu-text">Produk</span></a></li>
+        <li><a href="{{ URL::to('ai-fragrance-finder') }}"><span class="menu-text" style="color: #233876; font-weight: bold;">✨ AI Fragrance Finder</span></a></li>
         <li>
           <a href="#"><span class="menu-text">Kategori</span></a>
           <ul class="offcanvas-submenu">
@@ -125,6 +126,63 @@
   </div>
   <!-- header top end -->
   <!-- header-middle start -->
+  <style>
+    .main-menu li {
+      white-space: nowrap !important;
+    }
+    .main-menu li a {
+      white-space: nowrap !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      padding-left: 14px !important;
+      padding-right: 14px !important;
+    }
+    .main-menu li a i.ion-ios-arrow-down {
+      margin-left: 8px !important;
+      font-size: 0.85rem !important;
+      vertical-align: middle !important;
+      transition: transform 0.25s ease !important;
+    }
+    .main-menu li:hover > a i.ion-ios-arrow-down {
+      transform: rotate(180deg) !important;
+    }
+    .ai-finder-icon-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 38px !important;
+      height: 38px !important;
+      border-radius: 50% !important;
+      background: #ebf5ff !important;
+      color: #233876 !important;
+      transition: all 0.3s ease !important;
+      margin-right: 14px !important;
+      position: relative !important;
+      border: 1.5px solid #233876 !important;
+      box-shadow: 0 2px 8px rgba(35, 56, 118, 0.12) !important;
+    }
+    .ai-finder-icon-btn:hover {
+      background: #233876 !important;
+      transform: translateY(-2px) scale(1.06) !important;
+      box-shadow: 0 5px 15px rgba(35, 56, 118, 0.25) !important;
+    }
+    .ai-finder-icon-btn svg {
+      transition: transform 0.3s ease;
+    }
+    .ai-finder-icon-btn:hover svg {
+      transform: rotate(15deg);
+    }
+    .ai-finder-icon-btn .ai-dot {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 10px;
+      height: 10px;
+      background: #1ee0ac;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+    }
+  </style>
   <div id="sticky" class="header-middle theme1 py-15 py-lg-0">
     <div class="container position-relative">
       <div class="row align-items-center">
@@ -134,11 +192,11 @@
           </div>
         </div>
         <div class="col-lg-6 d-none d-lg-block">
-          <ul class="main-menu d-flex justify-content-center">
+          <ul class="main-menu d-flex justify-content-center align-items-center mb-0">
             <li class="active ml-0"><a href="{{ URL::to('/') }}" class="ps-0">Home</a></li>
             <li><a href="{{ URL::to('list-produk') }}">Produk</a></li>
             <li>
-              <a href="#">Kategori <i class="ion-ios-arrow-down"></i></a>
+              <a href="#">Kategori <i class="ion-ios-arrow-down" style="margin-left: 8px !important;"></i></a>
               <ul class="sub-menu">
                 @php $dataCategories = getKategori(); @endphp
                 @foreach ($dataCategories as $dc)
@@ -154,7 +212,17 @@
         <div class="col-6 col-lg-3">
           <div class="d-flex align-items-center justify-content-end">
             <div class="cart-block-links theme1 d-none d-sm-block">
-              <ul class="d-flex">
+              <ul class="d-flex align-items-center">
+                <!-- AI Fragrance Finder Icon (on the LEFT of search icon) -->
+                <li>
+                  <a href="{{ URL::to('ai-fragrance-finder') }}" class="ai-finder-icon-btn" title="AI Fragrance Finder - Rekomendasi Parfum Cerdas" data-bs-toggle="tooltip" data-bs-placement="bottom">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" fill="#1EE0AC" stroke="#233876" stroke-width="1.2" stroke-linejoin="round"/>
+                      <path d="M19 2L19.8 4.2L22 5L19.8 5.8L19 8L18.2 5.8L16 5L18.2 4.2L19 2Z" fill="#233876"/>
+                    </svg>
+                    <span class="ai-dot"></span>
+                  </a>
+                </li>
                 <li>
                   <a href="javascript:void(0)" class="search search-toggle">
                     <i class="icon-magnifier"></i>
@@ -176,7 +244,14 @@
                 </li>
               </ul>
             </div>
-            <div class="mobile-menu-toggle theme1 d-lg-none">
+            <div class="mobile-menu-toggle theme1 d-lg-none d-flex align-items-center">
+              <a href="{{ URL::to('ai-fragrance-finder') }}" class="ai-finder-icon-btn me-2" style="width: 34px; height: 34px;" title="AI Finder">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" fill="#1EE0AC" stroke="#233876" stroke-width="1.2" stroke-linejoin="round"/>
+                  <path d="M19 2L19.8 4.2L22 5L19.8 5.8L19 8L18.2 5.8L16 5L18.2 4.2L19 2Z" fill="#233876"/>
+                </svg>
+                <span class="ai-dot"></span>
+              </a>
               <a href="#offcanvas-mobile-menu" class="offcanvas-toggle">
                 <svg viewbox="0 0 700 550">
                   <path d="M300,220 C300,220 520,220 540,220 C740,220 640,540 520,420 C440,340 300,200 300,200" id="top"></path>

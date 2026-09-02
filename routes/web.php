@@ -20,6 +20,7 @@ use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\TokoController;
 use App\Http\Controllers\BotolController;
 use App\Http\Controllers\BannerController;
+use App\Http\Controllers\DataScienceController;
 
 use App\Http\Controllers\Frontend\HomesController;
 use App\Http\Controllers\Frontend\AuthController;
@@ -188,4 +189,16 @@ Route::middleware(['authlogedin'])->group(function(){
     Route::post('/update-transaksi/{id}', [TransaksiController::class, 'updateTransaksi']);
     Route::post('/update-transaksi-retur/{id}', [TransaksiController::class, 'updateTransaksiRetur']);
 
+    // DATA SCIENCE & AI STUDIO
+    Route::get('/datascience', [DataScienceController::class, 'index']);
+    Route::get('/datascience/report', [DataScienceController::class, 'printReport']);
+    Route::get('/api/datascience/forecast', [DataScienceController::class, 'recalculateForecastAjax']);
+    Route::get('/api/datascience/similar/{id}', [DataScienceController::class, 'getSimilarProductsAjax']);
+
 });
+
+// PUBLIC AI FRAGRANCE FINDER
+Route::get('/ai-fragrance-finder', [DataScienceController::class, 'customerAiFinder']);
+Route::post('/api/ai-fragrance-match', [DataScienceController::class, 'matchFragranceQuizAjax']);
+Route::get('/api/product-similar/{id}', [DataScienceController::class, 'getSimilarProductsAjax']);
+

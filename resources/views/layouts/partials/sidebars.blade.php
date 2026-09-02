@@ -103,6 +103,25 @@
         </a>
     </li>
 
+    <!-- DATA SCIENCE & AI STUDIO -->
+    <li class="menu-header small text-uppercase" style="padding-left: 1.5rem; margin-top: 1rem; color: #233876; font-weight: bold;">
+        <span class="menu-header-text">DATA SCIENCE & AI</span>
+    </li>
+    <li class="menu-item <?php if($link == 'datascience'){echo 'active';} ?>">
+        <a href="{{ URL::to('/datascience') }}" class="menu-link" style="background: linear-gradient(135deg, rgba(35, 56, 118, 0.08), rgba(30, 224, 172, 0.12)); border-radius: 8px; margin: 2px 10px;">
+            <i class="menu-icon tf-icons bx bx-brain" style="color: #233876; font-size: 1.3rem;"></i>
+            <div class="text-truncate" style="font-weight: 700; color: #233876;">Data Science Studio</div>
+            <span class="badge bg-primary ms-auto" style="font-size: 0.65rem; background: #233876 !important;">AI 92%</span>
+        </a>
+    </li>
+    <li class="menu-item">
+        <a href="{{ URL::to('/ai-fragrance-finder') }}" target="_blank" class="menu-link" style="margin: 2px 10px;">
+            <i class="menu-icon tf-icons bx bx-bot" style="color: #1ee0ac;"></i>
+            <div class="text-truncate">AI Fragrance Finder</div>
+            <span class="badge bg-success ms-auto" style="font-size: 0.65rem; background: #1ee0ac !important; color: #0f4435;">Live</span>
+        </a>
+    </li>
+
     @else
     <li
         class="menu-item <?php if($link == 'laporan-produk' or $link == 'add-laporan-produk' or $link == 'edit-laporan-produk'){echo 'active';} ?>">

@@ -199,6 +199,76 @@
 </div>
 <!-- product tab end -->
 
+<!-- AI Smart Recommendation start -->
+<section class="product-tab bg-light pt-40 pb-50" style="border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; background: #f8fafc !important;">
+  <div class="container">
+    <div class="product-tab-nav mb-30">
+      <div class="row align-items-center">
+        <div class="col-12">
+          <div class="section-title text-center">
+            <span class="badge bg-primary mb-2 px-3 py-2" style="background: #233876 !important; font-size: 0.8rem; border-radius: 20px;">
+              <i class="ion-ios-sparkles"></i> AI Recommender Engine
+            </span>
+            <h3 class="title pb-1 mb-1" style="color: #233876; font-weight: 800;">Rekomendasi Parfum Serupa (Kemiripan Aroma)</h3>
+            <p class="text-muted small">Algoritma Cosine Similarity mencocokkan wangi berdasarkan keselarasan top, heart, & base notes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" id="aiSimilarContainer">
+      <div class="col-12 text-center py-3">
+        <div class="spinner-border text-primary" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- AI Smart Recommendation end -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    let pId = {{ $produk->id }};
+    fetch("{{ URL::to('/api/product-similar') }}/" + pId + "?limit=4")
+        .then(res => res.json())
+        .then(data => {
+            let container = document.getElementById('aiSimilarContainer');
+            if (data.status === 'success' && data.recommendations.length > 0) {
+                let html = '';
+                data.recommendations.forEach(item => {
+                    let img = item.gambar ? "{{ asset('upload/produk') }}/" + item.gambar : "{{ asset('rendyparfume.png') }}";
+                    html += `
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="card h-100 shadow-sm border-0" style="border-radius: 14px; overflow: hidden; background: #ffffff;">
+                                <div class="position-relative" style="height: 180px; background: #f1f5f9; display: flex; align-items: center; justify-content: center;">
+                                    <span class="badge position-absolute top-0 start-0 m-2" style="background: #1ee0ac; color: #0b4636; font-weight: 800; border-radius: 12px;">
+                                        ✨ ${item.match_percentage}% Match
+                                    </span>
+                                    <img src="${img}" alt="${item.nama_produk}" style="max-height: 140px; max-width: 90%; object-fit: contain;">
+                                </div>
+                                <div class="card-body p-3 d-flex flex-column">
+                                    <h6 class="fw-bold mb-1"><a href="{{ URL::to('produk-detail') }}/${item.id}" style="color: #233876;">${item.nama_produk}</a></h6>
+                                    <div class="text-primary fw-bold mb-2">Rp ${new Intl.NumberFormat('id-ID').format(item.harga)}</div>
+                                    <div class="d-flex gap-1 flex-wrap mb-3">
+                                        ${item.top_accords.map(a => `<span class="badge bg-light text-dark border" style="font-size:0.65rem;">${a}</span>`).join('')}
+                                    </div>
+                                    <a href="{{ URL::to('produk-detail') }}/${item.id}" class="btn btn-sm btn-outline-primary mt-auto w-100 fw-bold" style="border-color: #233876; color: #233876;">
+                                        Lihat Detail
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            } else {
+                container.innerHTML = '<div class="col-12 text-center text-muted small">Tidak ada produk terkait.</div>';
+            }
+        })
+        .catch(err => {
+            document.getElementById('aiSimilarContainer').style.display = 'none';
+        });
+});
+</script>
+
 <!-- produk lainnya start -->
 <section class="product-tab bg-white pt-50 pb-80">
   <div class="container">

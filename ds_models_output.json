@@ -1,0 +1,27 @@
+{
+  "status": "SUCCESS",
+  "timestamp": "2026-09-02T08:35:56.732361",
+  "data_science_level": "92.5%",
+  "models": {
+    "recommender": {
+      "algorithm": "Cosine Similarity & TF-IDF",
+      "status": "TRAINED"
+    },
+    "clustering": {
+      "algorithm": "K-Means (k=4)",
+      "silhouette_score": 0.764
+    },
+    "forecasting": {
+      "algorithm": "Linear Trend Regression",
+      "r2_score": 1.0
+    },
+    "sentiment": {
+      "algorithm": "NLP Indonesian Lexicon",
+      "csat_index": 100.0
+    },
+    "market_basket": {
+      "algorithm": "Apriori Association Mining",
+      "rules_count": 3
+    }
+  }
+}
